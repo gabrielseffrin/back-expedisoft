@@ -7,6 +7,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Integration\DockController as IntegrationDockController;
 use App\Http\Controllers\Integration\LoadingOrderController;
 use App\Http\Controllers\Integration\UserController as IntegrationUserController;
+use App\Http\Controllers\LogController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\OrderPhotoController;
 use App\Http\Controllers\UserController;
@@ -34,6 +35,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/order/{orderId}/checklist', [CheckListEntryController::class, 'store']);
     Route::post('/order/{orderId}/photos', [OrderPhotoController::class, 'store']);
     Route::get('/order/{orderId}/photos', [OrderPhotoController::class, 'index']);
+
+    Route::get('/logs/integration', [LogController::class, 'integrationLogs']);
+    Route::get('/logs/status-changes', [LogController::class, 'statusHistoryLogs']);
+    Route::get('/logs/operator-readings', [LogController::class, 'operatorReadingLogs']);
 });
 
 Route::middleware(['integration.auth', 'throttle:integration'])->group(function () {

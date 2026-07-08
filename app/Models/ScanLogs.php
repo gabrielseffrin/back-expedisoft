@@ -21,5 +21,7 @@ class ScanLogs extends Model
         'status',
         'error_message',
         'scanned_at',
+        'customer_name',
+        'operator_name',
     ];
 }
