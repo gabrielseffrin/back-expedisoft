@@ -97,4 +97,9 @@ class LoadingOrder extends Model
     {
         return $this->hasMany(OrderStatusHistory::class);
     }
+
+    public function loadPlans(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(LoadPlan::class, 'order_id');
+    }
 }
