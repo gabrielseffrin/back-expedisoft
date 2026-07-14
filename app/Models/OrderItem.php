@@ -34,4 +34,9 @@ class OrderItem extends Model
     {
         return $this->hasMany(Package::class);
     }
+
+    public function loadPlanItems(): HasMany
+    {
+        return $this->hasMany(LoadPlanItem::class);
+    }
 }
