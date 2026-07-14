@@ -26,5 +26,10 @@ class DatabaseSeeder extends Seeder
                 'rule' => 'admin',
             ]
         );
+
+        $this->call([
+            CargoVehicleSeeder::class,
+            ProductDimensionSeeder::class,
+        ]);
     }
 }
