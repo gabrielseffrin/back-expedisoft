@@ -12,6 +12,7 @@ class LoadingOrder extends Model
     use HasFactory, HasUuids;
 
     public $table = 'loading_orders';
+
     protected $fillable = [
         'id',
         'source_system',

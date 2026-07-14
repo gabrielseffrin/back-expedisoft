@@ -13,6 +13,7 @@ class OrderItem extends Model
     use HasFactory, HasUuids;
 
     protected $table = 'order_items';
+
     protected $fillable = [
         'loading_order_id',
         'product_id',
